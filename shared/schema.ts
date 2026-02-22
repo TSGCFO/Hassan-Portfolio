@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, boolean } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
+import { pgTable, text, integer, timestamp, boolean } from "drizzle-orm/pg-core";
 import { z } from "zod";
 
 export const contacts = pgTable("contacts", {
@@ -25,13 +24,23 @@ export const blogPosts = pgTable("blog_posts", {
   publishedAt: timestamp("published_at"),
 });
 
-export const insertContactSchema = createInsertSchema(contacts).omit({
-  id: true,
-  createdAt: true,
+export const insertContactSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+  company: z.string().nullable().optional(),
+  budget: z.string().nullable().optional(),
+  message: z.string().min(1),
 });
 
-export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
-  id: true,
+export const insertBlogPostSchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  excerpt: z.string().min(1),
+  content: z.string().min(1),
+  coverImage: z.string().nullable().optional(),
+  tags: z.array(z.string()).nullable().optional(),
+  published: z.boolean().optional().default(false),
+  publishedAt: z.date().nullable().optional(),
 });
 
 export type InsertContact = z.infer<typeof insertContactSchema>;

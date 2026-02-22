@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
-import { insertContactSchema } from "@shared/schema";
 import type { BlogPost } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -31,9 +30,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-const contactFormSchema = insertContactSchema.extend({
+const contactFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
+  company: z.string().optional(),
+  budget: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
