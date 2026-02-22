@@ -1,0 +1,38 @@
+Create an app for a personal brand portfolio for Hassan Sadiq, a full-stack developer. The goal is to reposition from a web developer to a full-stack technical partner, focusing on building live, production-ready web applications. Here's how it should work:
+
+### Core Features:
+1. **Portfolio & Case Studies**: Display a 2x2 grid of four production projects (LogiBill, Talencor, TSG Fulfillment, RPM Auto Sales) with thumbnail screenshots and tech stack details. Each project has a dedicated page detailing the problem, solution, tech stack, and live URL.
+
+2. **Services & Pricing**: Three service tiers displayed as cards:
+   - **Business Website Package** ($5K–$8K): Includes custom Next.js site, hosting setup, DNS, and basic SEO.
+   - **Web Application MVP** ($15K–$25K): Full-stack app with authentication, database, API integration, and post-launch support.
+   - **Technical Infrastructure Consulting** ($150–$200/hr): Consulting for infrastructure, deployment, and DevOps.
+
+3. **Contact & Lead Capture**: 
+   - A contact form with fields for name, email, company, budget, and a message, handled via a server-side endpoint.
+   - Calendar scheduling widget for booking discovery calls with embedded Calendly.
+
+4. **About & Testimonials**:
+   - About section with Hassan’s photo, bio, and link to LinkedIn/GitHub.
+   - Placeholder for testimonials with a structure prepared for future client quotes.
+
+5. **Blog/Content**: Blog section for technical deep dives and case studies using MDX for content management.
+
+6. **Analytics & Optimization**: Integration with Google Analytics 4 or Plausible for tracking page views, form submissions, and user behavior.
+
+### Technical Stack:
+- **Framework**: Next.js with static site generation (SSG) for performance.
+- **Styling**: Tailwind CSS for styling with a focus on a dark-mode-first aesthetic.
+- **Forms**: React Hook Form for managing state and validation.
+- **Analytics**: Plausible or GA4 for analyzing traffic and engagement.
+- **Hosting**: Vercel with automatic SSL and deployment on push to `main` branch.
+- **Database**: PostgreSQL or Supabase for the contact form data.
+- **Version Control**: GitHub for source control with CI/CD pipelines to Vercel.
+
+### UI Design:
+- Responsive design with mobile-first approach.
+- Rich media integration with architecture diagrams and code snippets.
+- Accessibility features adhering to WCAG 2.1 standards, ARIA labeling, and semantic HTML.
+- Ensure a highly performant site with Lighthouse scores of 90+.
+
+This is designed for freelancers needing to present a professional and complete overview of their capabilities, emphasizing a single technical partner approach for potential clients.
